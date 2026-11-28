@@ -24,7 +24,7 @@ steps:
   - inject:
       fault: brownout
       ticks: 10
-      magnitude: 30
+      magnitude: 70
   - expect:
       channel: eps.battery
       below: 60
