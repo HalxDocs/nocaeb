@@ -10,15 +10,6 @@ import (
 	"github.com/HalxDocs/nocaeb/internal/subsystems"
 )
 
-func loadMission(t *testing.T) (config struct {
-	Satellite interface{}
-}) {
-	t.Helper()
-	return struct {
-		Satellite interface{}
-	}{}
-}
-
 func TestExampleMissionIsDeterministic(t *testing.T) {
 	dir := filepath.Join("..", "..", "examples", "cubesat-1u")
 
