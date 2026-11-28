@@ -76,7 +76,7 @@ func ValidateProcedure(procedure model.Procedure) error {
 			if step.Expect.Channel == "" {
 				return fmt.Errorf("%s expect has no channel", where)
 			}
-			if step.Expect.Equals == nil {
+			if step.Expect.Equals == nil && step.Expect.Above == nil && step.Expect.Below == nil {
 				return fmt.Errorf("%s expect has no condition", where)
 			}
 			if step.Expect.Within == 0 {
