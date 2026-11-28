@@ -1,0 +1,10 @@
+version: 1
+name: power-and-link
+rules:
+  - name: battery-stays-usable
+    channel: eps.battery
+    min: 20
+  - name: link-stays-binary
+    channel: comm.link
+    min: 0
+    max: 1
