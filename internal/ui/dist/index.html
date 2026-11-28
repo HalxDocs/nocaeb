@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nocaeb replay</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #111;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #eee; background: #111; }
+    }
+    h1 { font-size: 15px; font-weight: 600; }
+    .controls { display: flex; gap: 8px; margin: 16px 0; }
+    input { flex: 1; min-width: 0; padding: 6px 8px; font: inherit; }
+    button { padding: 6px 12px; font: inherit; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { padding: 4px 0; border-bottom: 1px solid #8884; cursor: pointer; }
+    li:hover { text-decoration: underline; }
+    pre { white-space: pre-wrap; padding: 12px; border: 1px solid #8884; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>nocaeb · replay</h1>
+  <div class="controls">
+    <input id="seq" type="number" min="1" placeholder="event #">
+    <button id="explain" type="button">Explain</button>
+  </div>
+  <ul id="events"></ul>
+  <pre id="detail"></pre>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
