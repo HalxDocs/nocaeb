@@ -1,10 +1,6 @@
 package engine
 
-import (
-	"fmt"
-
-	"github.com/HalxDocs/nocaeb/internal/model"
-)
+import "github.com/HalxDocs/nocaeb/internal/model"
 
 // inject starts a fault and records it.
 func (r *Run) inject(step *model.InjectStep) error {
