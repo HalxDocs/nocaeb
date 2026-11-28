@@ -1,6 +1,7 @@
 package config
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 
@@ -15,8 +16,11 @@ func LoadInvariants(path string) (model.Invariants, error) {
 		return model.Invariants{}, fmt.Errorf("read invariants %s: %w", path, err)
 	}
 
+	decoder := yaml.NewDecoder(bytes.NewReader(data))
+	decoder.KnownFields(true)
+
 	var invariants model.Invariants
-	if err := yaml.UnmarshalStrict(data, &invariants); err != nil {
+	if err := decoder.Decode(&invariants); err != nil {
 		return model.Invariants{}, fmt.Errorf("parse invariants %s: %w", path, err)
 	}
 
