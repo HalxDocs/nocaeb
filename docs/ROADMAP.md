@@ -29,16 +29,15 @@ Sections are built in order. Each step ends with tests and a commit.
 
 ## 3. Verification
 
-1. Step assertions
+1. JSONL trace decoder (shared with replay)
 2. Invariant checks over a trace
 3. Determinism hash guard
 4. `nocaeb verify --runs N` command
 
 ## 4. Replay
 
-1. JSONL decoder
-2. Causal explanation walker
-3. `nocaeb replay` command
+1. Causal explanation walker
+2. `nocaeb replay` command
 
 ## 5. Embedded UI
 
