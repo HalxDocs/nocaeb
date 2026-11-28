@@ -14,8 +14,10 @@ func writeJSON(writer http.ResponseWriter, value any) {
 	_ = json.NewEncoder(writer).Encode(value)
 }
 
-func handleTrace(writer http.ResponseWriter, request *http.Request) {
-	writeJSON(writer, map[string]string{"status": "use serve command"})
+func makeHandleTrace(events []model.Event) http.HandlerFunc {
+	return func(writer http.ResponseWriter, request *http.Request) {
+		writeJSON(writer, events)
+	}
 }
 
 func makeHandleExplain(events []model.Event) http.HandlerFunc {
