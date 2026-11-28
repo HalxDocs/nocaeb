@@ -1,9 +1,28 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 const version = "0.0.0"
 
 func main() {
-	fmt.Println("nocaeb", version)
+	if len(os.Args) < 2 {
+		fmt.Println("usage: nocaeb <run|verify|replay|serve>")
+		return
+	}
+
+	var err error
+	switch os.Args[1] {
+	case "run":
+		err = runCommand(os.Args[2:])
+	default:
+		err = fmt.Errorf("unknown command %q", os.Args[1])
+	}
+
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }
