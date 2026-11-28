@@ -1,0 +1,33 @@
+version: 1
+name: first-90-minutes
+steps:
+  - send:
+      command: deploy_antenna
+  - wait:
+      ticks: 30
+  - assert:
+      channel: comm.link
+      equals: 1
+  - inject:
+      fault: comms_blackout
+      ticks: 20
+      magnitude: 1
+  - expect:
+      channel: comm.link
+      equals: 0
+      within: 5
+  - send:
+      command: enter_nominal
+  - assert:
+      channel: obc.mode
+      equals: 1
+  - inject:
+      fault: brownout
+      ticks: 10
+      magnitude: 30
+  - expect:
+      channel: eps.battery
+      below: 60
+      within: 15
+  - send:
+      command: heartbeat
