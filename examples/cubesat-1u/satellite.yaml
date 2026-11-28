@@ -1,0 +1,49 @@
+version: 1
+name: cubesat-1u
+subsystems:
+  - name: eps
+    initial:
+      battery: 85
+  - name: adcs
+    initial:
+      attitude: 0
+  - name: comm
+    initial:
+      link: 1
+  - name: obc
+    initial:
+      mode: 0
+      watchdog: 0
+telemetry:
+  - name: eps.battery
+    type: float
+    unit: percent
+    min: 0
+    max: 100
+  - name: adcs.attitude
+    type: float
+    unit: degree
+    min: -180
+    max: 180
+  - name: comm.link
+    type: bool
+    unit: state
+    min: 0
+    max: 1
+  - name: obc.mode
+    type: enum
+    unit: mode
+    min: 0
+    max: 1
+  - name: obc.watchdog
+    type: int
+    unit: ticks
+    min: 0
+    max: 1000000
+commands:
+  - name: deploy_antenna
+    description: Deploy the antenna and establish a link
+  - name: enter_nominal
+    description: Leave safe mode
+  - name: heartbeat
+    description: Reset the watchdog timer
