@@ -19,6 +19,8 @@ func main() {
 		err = runCommand(os.Args[2:])
 	case "verify":
 		err = verifyCommand(os.Args[2:])
+	case "replay":
+		err = replayCommand(os.Args[2:])
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}
