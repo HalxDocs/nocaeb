@@ -45,5 +45,7 @@ type InjectStep struct {
 type ExpectStep struct {
 	Channel string   `yaml:"channel"`
 	Equals  *float64 `yaml:"equals,omitempty"`
+	Above   *float64 `yaml:"above,omitempty"`
+	Below   *float64 `yaml:"below,omitempty"`
 	Within  uint64   `yaml:"within"`
 }
