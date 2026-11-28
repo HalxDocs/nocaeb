@@ -16,7 +16,7 @@ func NewHandler(events []model.Event) (http.Handler, error) {
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.FileServer(http.FS(assets)))
-	mux.HandleFunc("/api/trace", handleTrace)
+	mux.HandleFunc("/api/trace", makeHandleTrace(events))
 	mux.HandleFunc("/api/explain", makeHandleExplain(events))
 
 	return mux, nil
