@@ -1,6 +1,7 @@
 /bin/
 /dist/
 /node_modules/
+/ui/node_modules/
 /traces/
 coverage.out
 .DS_Store
