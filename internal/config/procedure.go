@@ -1,6 +1,7 @@
 package config
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 
@@ -15,8 +16,11 @@ func LoadProcedure(path string) (model.Procedure, error) {
 		return model.Procedure{}, fmt.Errorf("read procedure %s: %w", path, err)
 	}
 
+	decoder := yaml.NewDecoder(bytes.NewReader(data))
+	decoder.KnownFields(true)
+
 	var procedure model.Procedure
-	if err := yaml.UnmarshalStrict(data, &procedure); err != nil {
+	if err := decoder.Decode(&procedure); err != nil {
 		return model.Procedure{}, fmt.Errorf("parse procedure %s: %w", path, err)
 	}
 
