@@ -9,7 +9,12 @@ func (r *Run) emitTelemetry() error {
 		values[channel] = value
 	}
 
-	_, err := r.Recorder.Emit(r.Clock.Tick(), model.EventTelemetry, nil, map[string]any{
+	var cause *uint64
+	if previous := r.Recorder.LastSeq(); previous > 0 {
+		cause = &previous
+	}
+
+	_, err := r.Recorder.Emit(r.Clock.Tick(), model.EventTelemetry, cause, map[string]any{
 		"values": values,
 	})
 	return err
