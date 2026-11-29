@@ -38,10 +38,10 @@ func CheckInvariants(invariants model.Invariants, events []model.Event) []Violat
 			}
 
 			if rule.Min != nil && value < *rule.Min {
-				violations = append(violations, Violation{rule.Name, rule.Channel, event.Tick, value, "min"})
+				violations = append(violations, Violation{Rule: rule.Name, Channel: rule.Channel, Tick: event.Tick, Value: value, Bound: "min"})
 			}
 			if rule.Max != nil && value > *rule.Max {
-				violations = append(violations, Violation{rule.Name, rule.Channel, event.Tick, value, "max"})
+				violations = append(violations, Violation{Rule: rule.Name, Channel: rule.Channel, Tick: event.Tick, Value: value, Bound: "max"})
 			}
 		}
 	}
