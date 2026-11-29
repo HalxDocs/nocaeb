@@ -27,7 +27,7 @@ func main() {
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}
 
-	if err != nil {
+	if err := commandError(os.Args[1], err); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
