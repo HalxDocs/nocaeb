@@ -33,7 +33,9 @@ func (r *Run) advance(ticks uint64) error {
 		}
 
 		for _, subsystem := range r.Subsystems {
-			subsystem.Step(ctx)
+			if err := subsystem.Step(ctx); err != nil {
+				return err
+			}
 		}
 
 		if err := r.emitTelemetry(); err != nil {
