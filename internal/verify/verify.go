@@ -47,8 +47,18 @@ func Verify(satellite model.Satellite, procedure model.Procedure, invariants mod
 		if index == 0 {
 			reference = hash
 			result.Hash = hash
-			result.Violations = CheckInvariants(invariants, events)
-			result.FailedAssertions = FailedAssertions(events)
+		}
+
+		violations := CheckInvariants(invariants, events)
+		for i := range violations {
+			violations[i].Seed = currentSeed
+			result.Violations = append(result.Violations, violations[i])
+		}
+
+		failures := FailedAssertions(events)
+		for i := range failures {
+			failures[i].Seed = currentSeed
+			result.FailedAssertions = append(result.FailedAssertions, failures[i])
 		}
 	}
 
@@ -60,7 +70,7 @@ func Verify(satellite model.Satellite, procedure model.Procedure, invariants mod
 	if err != nil {
 		return result, err
 	}
-	if repeatHash != reference {
+	if !HashesMatch(reference, repeatHash) {
 		result.Deterministic = false
 	}
 
