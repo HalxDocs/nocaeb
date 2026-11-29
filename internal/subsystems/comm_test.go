@@ -14,7 +14,9 @@ func TestCOMMBlackout(t *testing.T) {
 	}
 
 	comm := &COMM{}
-	comm.Step(ctx)
+	if err := comm.Step(ctx); err != nil {
+		t.Fatalf("step: %v", err)
+	}
 
 	if got := state["comm.link"]; got != 0 {
 		t.Fatalf("link = %v, want 0 during blackout", got)
