@@ -11,6 +11,7 @@ type Violation struct {
 	Tick    uint64
 	Value   float64
 	Bound   string
+	Seed    int64
 }
 
 // CheckInvariants scans telemetry events for rule breaches.
