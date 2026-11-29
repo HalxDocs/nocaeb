@@ -15,7 +15,9 @@ func TestADCSStep(t *testing.T) {
 	}
 
 	adcs := &ADCS{}
-	adcs.Step(ctx)
+	if err := adcs.Step(ctx); err != nil {
+		t.Fatalf("step: %v", err)
+	}
 
 	if _, ok := state["adcs.attitude"]; !ok {
 		t.Fatal("attitude was not written")
