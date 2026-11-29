@@ -16,21 +16,25 @@ func (o *OBC) Name() string {
 }
 
 // Step applies one tick of watchdog counting.
-func (o *OBC) Step(ctx *engine.StepContext) {
+func (o *OBC) Step(ctx *engine.StepContext) error {
 	watchdog := ctx.State["obc.watchdog"] + 1
 	ctx.State.Set("obc.watchdog", watchdog)
 
 	if watchdog > 50 && !o.alarmed {
 		o.alarmed = true
 		cause := ctx.Recorder.LastSeq()
-		_, _ = ctx.Recorder.Emit(ctx.Tick, model.EventAlarm, &cause, map[string]any{
+		if _, err := ctx.Recorder.Emit(ctx.Tick, model.EventAlarm, &cause, map[string]any{
 			"source":  "obc",
 			"level":   "critical",
 			"message": "watchdog expired",
-		})
+		}); err != nil {
+			return err
+		}
 		ctx.State.Set("obc.mode", 0)
 	}
 	if watchdog <= 50 {
 		o.alarmed = false
 	}
+
+	return nil
 }
