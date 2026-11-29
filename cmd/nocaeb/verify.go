@@ -14,6 +14,7 @@ func verifyCommand(args []string) error {
 	dir := flags.String("mission", filepath.Join("examples", "cubesat-1u"), "mission directory")
 	runs := flags.Int("runs", 10, "number of seeds to run")
 	seed := flags.Int64("seed", 42, "first PRNG seed")
+	allowFail := flags.Bool("allow-fail", false, "print result without failing")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
@@ -53,7 +54,7 @@ func verifyCommand(args []string) error {
 	fmt.Printf("invariant violations: %d\n", len(result.Violations))
 	fmt.Printf("failed assertions: %d\n", len(result.FailedAssertions))
 
-	if result.Failed() {
+	if result.Failed() && !*allowFail {
 		return fmt.Errorf("verification failed")
 	}
 	return nil
