@@ -19,22 +19,28 @@
       body { color: #eee; background: #111; }
     }
     h1 { font-size: 15px; font-weight: 600; }
+    .hint { opacity: 0.6; margin-bottom: 12px; }
     .controls { display: flex; gap: 8px; margin: 16px 0; }
     input { flex: 1; min-width: 0; padding: 6px 8px; font: inherit; }
     button { padding: 6px 12px; font: inherit; cursor: pointer; }
     ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 4px 0; border-bottom: 1px solid #8884; cursor: pointer; }
-    li:hover { text-decoration: underline; }
-    pre { white-space: pre-wrap; padding: 12px; border: 1px solid #8884; margin-top: 16px; }
+    li { padding: 4px 8px; border-bottom: 1px solid #8884; cursor: pointer; }
+    li:hover, li.selected { background: #8882; }
+    pre { white-space: pre-wrap; word-break: break-word; padding: 12px; border: 1px solid #8884; margin-top: 16px; }
+    .label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; margin-top: 20px; }
   </style>
 </head>
 <body>
   <h1>nocaeb · replay</h1>
+  <p class="hint">Click an event or use ↑ / ↓, then Enter to explain.</p>
   <div class="controls">
     <input id="seq" type="number" min="1" placeholder="event #">
     <button id="explain" type="button">Explain</button>
   </div>
   <ul id="events"></ul>
+  <p class="label">Payload</p>
+  <pre id="payload"></pre>
+  <p class="label">Causal chain</p>
   <pre id="detail"></pre>
   <script type="module" src="/main.js"></script>
 </body>
