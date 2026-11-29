@@ -11,10 +11,11 @@ func (c *COMM) Name() string {
 }
 
 // Step applies one tick of link state.
-func (c *COMM) Step(ctx *engine.StepContext) {
+func (c *COMM) Step(ctx *engine.StepContext) error {
 	link := 1.0
 	if ctx.FaultActive("comms_blackout") {
 		link = 0
 	}
 	ctx.State.Set("comm.link", link)
+	return nil
 }
