@@ -14,9 +14,12 @@
 - Batch verification across seeds, invariant checks and assertion collection.
 - Replay CLI and embedded TypeScript viewer with causal explanations.
 - CI workflow, MIT license and build roadmap.
+- Machine-readable `--json` verification output and seed validation.
+- Payload view, causal-chain reasons and keyboard navigation in the replay UI.
 
 ### Fixed
 
 - Invariants are now checked on every verified seed, not just the first.
 - Subsystem record errors are propagated instead of ignored.
 - Telemetry events carry a causal link to the previous event.
+- Verification now checks every seed and reports which seed failed.
