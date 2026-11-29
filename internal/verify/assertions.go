@@ -8,6 +8,7 @@ type AssertionFailure struct {
 	Tick    uint64
 	Channel string
 	Value   float64
+	Seed    int64
 }
 
 // FailedAssertions collects failed assertion events from a trace.
