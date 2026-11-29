@@ -16,7 +16,7 @@ func (e *EPS) Name() string {
 }
 
 // Step applies one tick of power draw and optional brownout.
-func (e *EPS) Step(ctx *engine.StepContext) {
+func (e *EPS) Step(ctx *engine.StepContext) error {
 	battery := ctx.State["eps.battery"] - 0.05
 	if magnitude, ok := ctx.Faults["brownout"]; ok {
 		battery -= magnitude
@@ -32,13 +32,17 @@ func (e *EPS) Step(ctx *engine.StepContext) {
 	if battery < 20 && !e.alarmed {
 		e.alarmed = true
 		cause := ctx.Recorder.LastSeq()
-		_, _ = ctx.Recorder.Emit(ctx.Tick, model.EventAlarm, &cause, map[string]any{
+		if _, err := ctx.Recorder.Emit(ctx.Tick, model.EventAlarm, &cause, map[string]any{
 			"source":  "eps",
 			"level":   "warn",
 			"message": "battery below 20 percent",
-		})
+		}); err != nil {
+			return err
+		}
 	}
 	if battery >= 25 {
 		e.alarmed = false
 	}
+
+	return nil
 }
