@@ -11,3 +11,5 @@ commit message that makes them.
 | [0004](ADR/0004-configuration.md) | YAML for authored configuration | accepted |
 | [0005](ADR/0005-trace-format.md) | JSONL traces with causal ordering | accepted |
 | [0006](ADR/0006-commit-discipline.md) | Atomic commits and recorded decisions | accepted |
+| [0007](ADR/0007-fault-magnitude.md) | Faults are a name-to-magnitude map | accepted |
+| [0008](ADR/0008-read-only-ui.md) | The web UI is a viewer | accepted |
