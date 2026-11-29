@@ -19,6 +19,9 @@ func runCommand(args []string) error {
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
+	if err := validateSeed(*seed); err != nil {
+		return err
+	}
 
 	satellite, err := config.LoadSatellite(filepath.Join(*dir, "satellite.yaml"))
 	if err != nil {
