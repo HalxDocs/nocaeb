@@ -17,7 +17,9 @@ func TestEPSDrainsBattery(t *testing.T) {
 	}
 
 	eps := &EPS{}
-	eps.Step(ctx)
+	if err := eps.Step(ctx); err != nil {
+		t.Fatalf("step: %v", err)
+	}
 
 	if got := state["eps.battery"]; got >= 85 {
 		t.Fatalf("battery = %v, want less than 85", got)
