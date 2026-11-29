@@ -29,7 +29,12 @@ func TestVerifyExampleMission(t *testing.T) {
 	if !result.Deterministic {
 		t.Fatal("example mission is not deterministic")
 	}
-	if len(result.Violations) == 0 {
-		t.Fatal("expected the brownout to violate the battery invariant")
+	if len(result.Violations) < 3 {
+		t.Fatalf("violations = %d, want at least one per seed", len(result.Violations))
+	}
+	for _, violation := range result.Violations {
+		if violation.Seed == 0 {
+			t.Fatal("violation is missing its seed")
+		}
 	}
 }
