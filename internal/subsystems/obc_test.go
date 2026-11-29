@@ -17,7 +17,9 @@ func TestOBCWatchdog(t *testing.T) {
 	}
 
 	obc := &OBC{}
-	obc.Step(ctx)
+	if err := obc.Step(ctx); err != nil {
+		t.Fatalf("step: %v", err)
+	}
 
 	if got := state["obc.mode"]; got != 0 {
 		t.Fatalf("mode = %v, want 0 after watchdog expiry", got)
