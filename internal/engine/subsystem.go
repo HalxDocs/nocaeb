@@ -3,7 +3,7 @@ package engine
 // Subsystem is one modelled part of the spacecraft.
 type Subsystem interface {
 	Name() string
-	Step(ctx *StepContext)
+	Step(ctx *StepContext) error
 }
 
 // StepContext gives a subsystem everything it needs for one tick.
