@@ -11,7 +11,7 @@ func (a *ADCS) Name() string {
 }
 
 // Step applies one tick of attitude change.
-func (a *ADCS) Step(ctx *engine.StepContext) {
+func (a *ADCS) Step(ctx *engine.StepContext) error {
 	attitude := ctx.State["adcs.attitude"] + (ctx.RNG.Float64()-0.5)*0.5
 	if magnitude, ok := ctx.Faults["sensor_drift"]; ok {
 		attitude += magnitude * 0.1
@@ -23,4 +23,5 @@ func (a *ADCS) Step(ctx *engine.StepContext) {
 		attitude += 360
 	}
 	ctx.State.Set("adcs.attitude", attitude)
+	return nil
 }
