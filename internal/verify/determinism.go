@@ -23,3 +23,8 @@ func TraceHash(events []model.Event) (string, error) {
 	}
 	return hex.EncodeToString(hash.Sum(nil)), nil
 }
+
+// HashesMatch reports whether two trace hashes are identical.
+func HashesMatch(reference, candidate string) bool {
+	return reference == candidate
+}
